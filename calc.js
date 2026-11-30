@@ -2,7 +2,7 @@
    After AdSense approval, set ADS_ON = true to show the reserved ad slots. */
 (function (root) {
 'use strict';
-var ADS_ON = true;
+var ADS_ON = false; /* turn on after the new AdSense account has approved the site and ad units are created */
 function L(){ return (typeof global!=='undefined'&&global.CP_LANG)||root.CP_LANG||(typeof document!=='undefined'&&document.documentElement.lang)||'en'; }
 function T(s,v){ var d=root.CP_I18N&&root.CP_I18N[s]; var t=d||s; if(v) t=t.replace(/\{(\w+)\}/g,function(m,k){ return v[k]!=null?v[k]:m; }); return t; }
 function sloc(){ var l=L(); return l==='ar'?'ar-SA':l==='hi'?'hi-IN':'en'; }
@@ -34,7 +34,7 @@ var RULES = { verified:'2026-10-11', banner:'',
   gst:[['5','India GST 5%'],['18','India GST 18%'],['40','India GST 40%'],['3','India GST 3% (gold)'],['15','Saudi Arabia VAT 15%'],['5','UAE VAT 5%'],['10','Bahrain VAT 10%'],['5','Oman VAT 5%'],['20','UK VAT 20%'],['19','Germany VAT 19%'],['5','Canada GST 5%'],['10','Australia GST 10%'],['9','Singapore GST 9%']],
   zakat:{gold_g:85,silver_g:595,rate:2.5},
   oman:{law_date:'2023-07-31'},
-  ads:{on:false,client:'ca-pub-3737091947736959',slots:{below:'8237075406',side:''}},
+  ads:{on:false,client:'ca-pub-9098954460540267',slots:{below:'8237075406',side:''}},
   caps:{gratuity_in:2000000,uae_months:24,kuwait_months:18},
   metals:{auto:true}
 };
