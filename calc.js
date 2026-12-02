@@ -747,7 +747,7 @@ function showBanner(){
 }
 function loadRules(done){
   if(typeof fetch==='undefined'){ done(); return; }
-  fetch('/rules.json',{cache:'no-cache'}).then(function(r){ return r.json(); }).then(function(j){
+  fetch('/rules.json?v=53',{cache:'no-cache'}).then(function(r){ return r.json(); }).then(function(j){
     if(!j||typeof j!=='object'){ done(); return; }
     if(j.verified) RULES.verified=String(j.verified);
     RULES.banner=typeof j.banner==='string'?j.banner:'';
