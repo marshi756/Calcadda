@@ -1107,3 +1107,15 @@ footer{ border-top:1px solid var(--line); background:var(--surface); }
 .metal-switch .dot{ width:12px; height:12px; border-radius:50%; display:inline-block; }
 .metal-switch .dot.gold{ background:linear-gradient(135deg,#FCD34D,#B7791F); }
 .metal-switch .dot.silver{ background:linear-gradient(135deg,#E5E7EB,#6B7280); }
+
+/* v51: country dropdown on the homepage, category heading, house logo mark */
+#cp-country[hidden]{display:none}
+body.home .country-select{width:100%;max-width:360px;margin:6px 0 18px;padding:12px 44px 12px 14px;font-size:16px;font-weight:700;border-radius:14px}
+body.home .cat-head{margin-top:14px}
+header.top .logo i svg{display:block}
+
+/* v52: related calculators list at the end of each calculator page */
+.related-tools ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.related-tools li a{display:block;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font-weight:700;text-decoration:none}
+.related-tools li a:hover{border-color:var(--blue)}
+@media (max-width:640px){.related-tools ul{grid-template-columns:1fr}}
