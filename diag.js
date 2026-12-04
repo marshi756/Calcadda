@@ -17,6 +17,12 @@
     }
     document.getElementById('cp-diag-body').textContent += msg+'\n\n';
   }
+  /* capture phase also catches files that failed to load (script, css) */
+  window.addEventListener('error',function(e){
+    if(e && e.target && e.target!==window && (e.target.tagName==='SCRIPT'||e.target.tagName==='LINK')){
+      show('FILE FAILED TO LOAD: '+(e.target.src||e.target.href||'')); return;
+    }
+  },true);
   window.addEventListener('error',function(e){
     show('JS ERROR: '+(e.message||'')+'\nFile: '+(e.filename||'')+' Line: '+(e.lineno||'')+' Col: '+(e.colno||'')+(e.error&&e.error.stack?'\n'+String(e.error.stack).split('\n').slice(0,3).join('\n'):''));
   });
@@ -31,6 +37,8 @@
       if(!document.getElementById('cur-slot')) return;
       var sel=document.getElementById('cp-cur');
       if(!sel) show('INFO: header currency list was not built (calc.js did not finish starting).');
+      var scripts=[].slice.call(document.scripts).filter(function(s){return /calc\.js/.test(s.src);}).map(function(s){return s.src;});
+      show('INFO: calc.js script tag: '+(scripts.join(', ')||'not found'));
       var fields=document.querySelectorAll('#form .f').length;
       if(!fields && document.getElementById('form')) show('INFO: calculator form has no fields (calc.js did not build the form).');
     },1500);
