@@ -1119,3 +1119,8 @@ header.top .logo i svg{display:block}
 .related-tools li a{display:block;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font-weight:700;text-decoration:none}
 .related-tools li a:hover{border-color:var(--blue)}
 @media (max-width:640px){.related-tools ul{grid-template-columns:1fr}}
+
+/* v54: keep side spacing for the header and the page container on phones */
+.wrap{padding-left:16px;padding-right:16px}
+header.top .wrap{padding-left:16px;padding-right:16px}
+@media (max-width:640px){ .wrap{padding-left:14px;padding-right:14px} }
